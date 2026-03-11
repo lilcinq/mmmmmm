@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>A Mind Puzzle for Nicole</title>
+<style>
+body{
+  font-family: Arial;
+  background:#f7f7f7;
+  text-align:center;
+  padding-top:50px;
+  margin:0;
+  overflow:hidden;
+}
+.box{
+  background:white;
+  padding:30px;
+  width:450px;
+  margin:auto;
+  border-radius:12px;
+  box-shadow:0 0 12px rgba(0,0,0,0.2);
+}
+input{
+  padding:10px;
+  font-size:16px;
+}
+button{
+  padding:10px 20px;
+  font-size:16px;
+  margin-top:10px;
+}
+</style>
+</head>
+<body>
+
+<div class="box" id="gameBox">
+
+<h1>🧠 A Mind Puzzle for Nicole</h1>
+<h3>Created by your son: Lil Cinq ❤️</h3>
+
+<p id="intro"></p>
+
+<p><b>Riddle:</b></p>
+<p>
+I speak without a mouth and hear without ears.<br>
+I have no body, but I come alive with wind.<br>
+What am I?
+</p>
+
+<input id="answer" placeholder="Type your answer">
+<br>
+<button onclick="check()">Submit</button>
+
+<p id="result"></p>
+
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+
+let mumName = "Nicole"; // ← Your mum's name
+
+document.getElementById("intro").innerHTML =
+"Hello " + mumName + ". I made this little mind puzzle just for you.";
+
+function check(){
+  let ans = document.getElementById("answer").value.toLowerCase();
+
+  if(ans === "echo"){
+
+    document.body.innerHTML = `
+    <div style="text-align:center; padding-top:50px; font-family:Arial; background:#f7f7f7; position:relative; height:100vh; overflow:hidden;">
+      <h1>🎉 Congratulations ${mumName}! 🎉</h1>
+      <h2>❤️ You completed your son's mind puzzle ❤️</h2>
+      <p>I love you so much ${mumName}. Thank you for everything you have done for me. — Your son Lil Cinq ❤️</p>
+    </div>
+    `;
+
+    // Heart animation
+    for(let i=0;i<50;i++){
+      let heart = document.createElement("div");
+      heart.innerHTML = "❤️";
+      heart.style.position = "absolute";
+      heart.style.fontSize = Math.floor(Math.random()*30+20)+"px";
+      heart.style.left = Math.floor(Math.random()*window.innerWidth)+"px";
+      heart.style.top = Math.floor(Math.random()*window.innerHeight)+"px";
+      heart.style.opacity = Math.random();
+      document.body.appendChild(heart);
+
+      animateHeart(heart);
+    }
+
+    function animateHeart(el){
+      let x = parseInt(el.style.left);
+      let y = parseInt(el.style.top);
+      let speed = Math.random()*1.5+0.5;
+      function floatUp(){
+        y -= speed;
+        if(y < -50){
+          y = window.innerHeight + 50;
+          x = Math.random()*window.innerWidth;
+        }
+        el.style.top = y+"px";
+        el.style.left = x+"px";
+        requestAnimationFrame(floatUp);
+      }
+      floatUp();
+    }
+
+  } else {
+    document.getElementById("result").innerHTML =
+    "Think again Nicole… you are close.";
+  }
+}
+
+window.check = check;
+
+});
+</script>
+
+</body>
+</html>
